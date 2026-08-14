@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bffl Anniversary - Special Celebration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-950:#1c0510;
+    --wine-900:#2a0714;
+    --wine-800:#3b0a1a;
+    --wine-700:#4d0f24;
+    --wine-card:rgba(255,255,255,0.045);
+    --wine-card-strong:rgba(255,255,255,0.08);
+    --pink-400:#ff8aa8;
+    --pink-500:#ff5f80;
+    --pink-600:#f0355e;
+    --rose-700:#c81f4b;
+    --cream:#fbe9ed;
+    --cream-dim:#e6c3cd;
+    --muted:#c99aa8;
+    --gold:#f3c969;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(ellipse 900px 500px at 15% 0%, rgba(240,53,94,0.18), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 85% 20%, rgba(255,138,168,0.12), transparent 55%),
+      linear-gradient(160deg, var(--wine-950) 0%, var(--wine-900) 45%, var(--wine-800) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display', serif;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:'Poppins', sans-serif; cursor:pointer;}
+
+  #floating-hearts{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .fh{position:absolute; bottom:-40px; color:rgba(255,138,168,0.25); animation:floatUp linear infinite;}
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg); opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:0.7;}
+    100%{transform:translateY(-110vh) rotate(25deg); opacity:0;}
+  }
+
+  header.topnav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 40px;
+    background:rgba(28,5,16,0.55);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    gap:20px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-icon{
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; box-shadow:0 0 22px rgba(255,95,128,0.5);
+    flex-shrink:0;
+  }
+  .brand-text .name{font-family:'Playfair Display',serif; font-weight:700; font-size:20px; color:var(--cream);}
+  .brand-text .sub{font-size:12px; color:var(--muted); margin-top:2px; letter-spacing:0.02em;}
+
+  nav.tabs{
+    display:flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:999px; padding:5px;
+  }
+  nav.tabs button{
+    border:none; background:transparent; color:var(--cream-dim);
+    padding:10px 20px; border-radius:999px; font-size:14.5px; font-weight:500;
+    display:flex; align-items:center; gap:8px; transition:all .25s ease;
+    white-space:nowrap;
+  }
+  nav.tabs button.active{
+    background:linear-gradient(135deg, var(--pink-500), var(--rose-700));
+    color:#fff; box-shadow:0 4px 16px rgba(240,53,94,0.4);
+  }
+  nav.tabs button:not(.active):hover{background:rgba(255,255,255,0.06); color:#fff;}
+
+  .nav-right{display:flex; align-items:center; gap:12px;}
+  #musicToggle{
+    display:flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+    color:var(--cream-dim); padding:10px 18px; border-radius:999px; font-size:14px; font-weight:500;
+  }
+  #musicToggle:hover{background:rgba(255,255,255,0.1); color:#fff;}
+  .sparkle-btn{
+    width:44px; height:44px; border-radius:50%; border:none;
+    background:linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    display:flex; align-items:center; justify-content:center; color:#fff; font-size:17px;
+    box-shadow:0 4px 16px rgba(240,53,94,0.4);
+  }
+
+  main{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:60px 40px 100px;}
+  .page{display:none; animation:fadeIn .5s ease;}
+  .page.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,138,168,0.25);
+    padding:8px 20px; border-radius:999px; font-size:13.5px; font-weight:600;
+    color:var(--pink-400); margin-bottom:22px;
+  }
+  .center{text-align:center;}
+  .page-head{max-width:800px; margin:0 auto 48px;}
+  .page-head h1{font-size:42px; line-height:1.2; margin:0 0 16px; color:var(--cream);}
+  .page-head p{font-size:16px; color:var(--muted); line-height:1.7; margin:0;}
+
+  /* ===== LOCK SCREEN (baru) ===== */
+  #lockScreen{
+    position:fixed; inset:0; z-index:120;
+    display:none;
+    align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse 900px 500px at 20% 10%, rgba(240,53,94,0.2), transparent 60%),
+      linear-gradient(160deg, var(--wine-950), var(--wine-800));
+    padding:20px;
+  }
+  #lockScreen.show{display:flex;}
+  .lock-note{font-size:12.5px; color:var(--muted); margin-top:22px; border-top:1px solid rgba(255,255,255,0.08); padding-top:18px;}
+
+  /* ===== GATE ===== */
+  #gate{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse 900px 500px at 20% 10%, rgba(240,53,94,0.2), transparent 60%),
+      linear-gradient(160deg, var(--wine-950), var(--wine-800));
+    padding:20px;
+  }
+  .gate-card{
+    max-width:560px; width:100%;
+    background:var(--wine-card-strong);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:28px; padding:56px 44px 40px;
+    text-align:center; backdrop-filter:blur(10px);
+    box-shadow:0 30px 80px rgba(0,0,0,0.4);
+  }
+  .gate-heart{
+    width:110px; height:110px; margin:0 auto 26px; border-radius:50%;
+    background:linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    display:flex; align-items:center; justify-content:center; font-size:46px;
+    box-shadow:0 0 60px rgba(255,95,128,0.55);
+    animation:pulseHeart 2.4s ease-in-out infinite;
+  }
+  @keyframes pulseHeart{0%,100%{transform:scale(1);} 50%{transform:scale(1.06);}}
+  .gate-card h1{font-size:38px; margin:22px 0 16px; color:var(--cream);}
+  .gate-card p{color:var(--muted); font-size:15.5px; line-height:1.7; margin:0 0 6px;}
+  .gate-card .prompt{color:var(--pink-400); font-weight:600; margin-top:14px;}
+  .gate-actions{display:flex; gap:14px; margin:30px 0 22px; justify-content:center; flex-wrap:wrap;}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--pink-500), var(--rose-700));
+    color:#fff; border:none; padding:16px 34px; border-radius:16px;
+    font-weight:600; font-size:15.5px; box-shadow:0 10px 28px rgba(240,53,94,0.45);
+    transition:transform .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    background:rgba(255,255,255,0.06); color:var(--cream-dim); border:1px solid rgba(255,255,255,0.1);
+    padding:16px 30px; border-radius:16px; font-weight:500; font-size:15.5px; transition:transform .15s ease;
+  }
+  .gate-note{font-size:12.5px; color:var(--muted); border-top:1px solid rgba(255,255,255,0.08); padding-top:18px; margin-top:8px;}
+
+  /* ===== HOME ===== */
+  .home-hero{text-align:center; padding-top:10px;}
+  .home-hero h1{font-size:60px; line-height:1.15; margin:20px 0 4px; color:var(--cream);}
+  .home-hero .highlight{
+    color:var(--pink-400); position:relative; display:inline-block;
+    background:linear-gradient(90deg, var(--pink-300,#ffb3c6), var(--pink-500));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .home-hero p.lead{max-width:680px; margin:22px auto 0; color:var(--muted); font-size:16.5px; line-height:1.75;}
+
+  .countdown-box{
+    max-width:760px; margin:46px auto 0;
+    background:var(--wine-card); border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px; padding:32px 30px;
+  }
+  .countdown-label{font-size:13px; letter-spacing:0.12em; color:var(--pink-400); font-weight:600; margin-bottom:22px;}
+  .countdown-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .countdown-cell{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px; padding:20px 8px;
+  }
+  .countdown-cell .num{font-family:'Playfair Display',serif; font-size:38px; font-weight:700; color:var(--cream);}
+  .countdown-cell .lbl{font-size:11.5px; letter-spacing:0.1em; color:var(--muted); margin-top:6px; text-transform:uppercase;}
+
+  .home-cta{display:flex; gap:16px; justify-content:center; margin-top:38px; flex-wrap:wrap;}
+
+  /* ===== PHOTOS ===== */
+  .filter-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:34px;}
+  .pill{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08);
+    color:var(--cream-dim); padding:10px 20px; border-radius:999px; font-size:14px; font-weight:500;
+  }
+  .pill.active{background:linear-gradient(135deg, var(--pink-500), var(--rose-700)); color:#fff; border-color:transparent;}
+  .search-add{margin-left:auto; display:flex; gap:10px; flex-wrap:wrap;}
+  #searchInput{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09);
+    color:var(--cream); padding:10px 18px; border-radius:999px; font-size:14px; width:220px;
+  }
+  #searchInput::placeholder{color:var(--muted);}
+  .btn-add{
+    background:linear-gradient(135deg, var(--pink-500), var(--rose-700)); color:#fff; border:none;
+    padding:10px 20px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap;
+  }
+
+  .photo-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:26px;}
+  .photo-card{
+    background:var(--wine-card); border:1px solid rgba(255,255,255,0.07);
+    border-radius:20px; overflow:hidden; transition:transform .25s ease, border-color .25s ease;
+  }
+  .photo-card:hover{transform:translateY(-4px); border-color:rgba(255,138,168,0.35);}
+  .photo-media{position:relative; height:230px; overflow:hidden; cursor:pointer;}
+  .photo-media img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .photo-card:hover .photo-media img{transform:scale(1.06);}
+  .tag-chip{
+    position:absolute; top:12px; left:12px; background:rgba(28,5,16,0.75); backdrop-filter:blur(4px);
+    color:var(--cream); font-size:12px; font-weight:600; padding:6px 14px; border-radius:999px;
+  }
+  .fav-heart{
+    position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%;
+    background:rgba(28,5,16,0.6); display:flex; align-items:center; justify-content:center;
+    font-size:15px; border:none; color:var(--pink-400);
+  }
+  .fav-heart.on{color:#ff3b5c;}
+  .photo-info{padding:18px 20px 22px;}
+  .photo-info h3{margin:0 0 8px; font-size:19px; color:var(--cream);}
+  .photo-meta{font-size:12.5px; color:var(--muted); display:flex; gap:16px; margin-bottom:12px; flex-wrap:wrap;}
+  .photo-quote{font-size:13.5px; color:var(--cream-dim); line-height:1.6; font-style:italic;}
+
+  /* ===== LETTERS ===== */
+  .letters-layout{display:grid; grid-template-columns:340px 1fr; gap:28px; align-items:start;}
+  @media(max-width:900px){.letters-layout{grid-template-columns:1fr;}}
+  .letters-side h3{font-size:14px; letter-spacing:0.06em; color:var(--muted); text-transform:uppercase; margin:0 0 16px;}
+  .side-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .btn-small{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:var(--cream-dim);
+    padding:9px 16px; border-radius:999px; font-size:13px; font-weight:600;
+  }
+  .letter-item{
+    background:var(--wine-card); border:1px solid rgba(255,138,168,0.2); border-radius:16px;
+    padding:18px 20px; margin-bottom:16px; cursor:pointer; transition:border-color .2s ease;
+  }
+  .letter-item:hover, .letter-item.selected{border-color:var(--pink-400);}
+  .letter-item h4{margin:0 0 8px; font-size:15.5px; color:var(--cream); display:flex; justify-content:space-between; gap:8px;}
+  .letter-item p{margin:0 0 12px; font-size:13px; color:var(--muted); line-height:1.6;}
+  .letter-item .meta{display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted);}
+
+  .secret-box{
+    background:linear-gradient(160deg, rgba(240,53,94,0.14), rgba(255,255,255,0.03));
+    border:1px solid rgba(255,138,168,0.3); border-radius:18px; padding:22px 20px;
+  }
+  .secret-box .eyebrow{margin-bottom:12px;}
+  .secret-box p{font-size:13.5px; color:var(--cream-dim); line-height:1.65; margin:0 0 18px;}
+  .btn-unlock{
+    width:100%; background:linear-gradient(135deg, var(--pink-500), var(--rose-700)); color:#fff; border:none;
+    padding:14px; border-radius:14px; font-weight:600; font-size:14.5px;
+  }
+  .secret-msg{
+    margin-top:16px; padding:16px; border-radius:12px; background:rgba(255,255,255,0.06);
+    font-size:13.5px; line-height:1.7; color:var(--cream); display:none; font-style:italic;
+  }
+  .secret-msg.show{display:block; animation:fadeIn .4s ease;}
+
+  .letter-detail{
+    background:var(--wine-card-strong); border:1px solid rgba(255,255,255,0.09); border-radius:22px;
+    padding:36px 40px; position:relative; min-height:420px;
+  }
+  .letter-detail-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:18px; flex-wrap:wrap;}
+  .letter-detail h2{font-size:30px; margin:0; color:var(--cream); max-width:520px;}
+  .date-pill{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:10px 16px; font-size:12.5px; color:var(--muted); text-align:center; white-space:nowrap;}
+  .letter-author{display:flex; align-items:center; gap:8px; font-size:14px; color:var(--muted); margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.08);}
+  .letter-author b{color:var(--cream);}
+  .letter-body p{font-size:15.5px; line-height:1.9; color:var(--cream-dim); margin:0 0 18px;}
+  .close-envelope{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:var(--cream-dim); padding:9px 18px; border-radius:999px; font-size:13px; margin-bottom:18px;}
+
+  /* ===== REASONS ===== */
+  .reasons-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:22px;}
+  .reason-card{
+    background:var(--wine-card); border:1px solid rgba(255,255,255,0.07); border-radius:20px;
+    padding:26px 26px 20px; cursor:pointer; transition:transform .2s ease, border-color .2s ease;
+  }
+  .reason-card:hover{transform:translateY(-3px); border-color:rgba(255,138,168,0.3);}
+  .reason-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;}
+  .reason-num{
+    width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:#fff; flex-shrink:0;
+  }
+  .reason-card h3{margin:0 0 10px; font-size:19px; color:var(--cream);}
+  .reason-card p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.65;}
+  .reason-foot{display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.07); font-size:12.5px; color:var(--pink-400); font-weight:600;}
+
+  /* ===== MODAL / LIGHTBOX ===== */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(10,2,6,0.82); backdrop-filter:blur(6px);
+    display:none; align-items:center; justify-content:center; z-index:200; padding:20px;
+  }
+  .modal-overlay.show{display:flex; animation:fadeIn .25s ease;}
+  .modal-box{
+    background:var(--wine-800); border:1px solid rgba(255,255,255,0.1); border-radius:22px;
+    max-width:640px; width:100%; padding:36px; position:relative; max-height:85vh; overflow-y:auto;
+  }
+  .modal-close{
+    position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,0.08); border:none; color:var(--cream); font-size:16px;
+  }
+  .modal-box img{width:100%; border-radius:14px; margin-bottom:20px;}
+  .modal-box h2{margin:0 0 10px; font-size:24px; color:var(--cream);}
+  .modal-box p{color:var(--cream-dim); font-size:14.5px; line-height:1.75;}
+
+  /* ===== PLAYER BAR ===== */
+  .player-bar{
+    position:fixed; bottom:22px; left:22px; z-index:60;
+    display:flex; align-items:center; gap:12px;
+    background:rgba(28,5,16,0.85); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.1); border-radius:999px; padding:10px 10px 10px 18px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.4);
+  }
+  .player-bar .song{font-size:12.5px; color:var(--cream-dim); font-style:italic; white-space:nowrap;}
+  .player-bar button{
+    background:linear-gradient(135deg, var(--pink-500), var(--rose-700)); color:#fff; border:none;
+    padding:9px 18px; border-radius:999px; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px;
+  }
+
+  @media(max-width:820px){
+    header.topnav{padding:14px 18px;}
+    nav.tabs{order:3; width:100%; overflow-x:auto; justify-content:flex-start;}
+    main{padding:40px 18px 120px;}
+    .home-hero h1{font-size:38px;}
+    .countdown-grid{grid-template-columns:repeat(2,1fr);}
+    .letter-detail{padding:26px;}
+    .player-bar{left:12px; right:12px; justify-content:space-between;}
+  }
+</style>
+</head>
+<body>
+
+<div id="floating-hearts"></div>
+
+<!-- LOCK SCREEN: tampil selama belum 18 Agustus 2026 00:00 -->
+<div id="lockScreen">
+  <div class="gate-card">
+    <div class="gate-heart">&#128274;</div>
+    <div class="eyebrow" style="margin-top:4px;">&#10024; Kejutan Terkunci &#10024;</div>
+    <h1>Belum Waktunya, Araa&hellip; &#128536;</h1>
+    <p>Ada kejutan spesial buat Araa, tapi baru bisa dibuka tepat di hari Anniversary kita.</p>
+    <p class="prompt">Sabar ya, tinggal menghitung waktu lagi &#10084;</p>
+
+    <div class="countdown-box" style="margin-top:26px;">
+      <div class="countdown-label">&#9203; TERBUKA OTOMATIS DALAM</div>
+      <div class="countdown-grid">
+        <div class="countdown-cell"><div class="num" id="lock-days">00</div><div class="lbl">Hari</div></div>
+        <div class="countdown-cell"><div class="num" id="lock-hours">00</div><div class="lbl">Jam</div></div>
+        <div class="countdown-cell"><div class="num" id="lock-mins">00</div><div class="lbl">Menit</div></div>
+        <div class="countdown-cell"><div class="num" id="lock-secs">00</div><div class="lbl">Detik</div></div>
+      </div>
+    </div>
+
+    <div class="lock-note">&#128274; Halaman ini akan terbuka sendiri tepat pukul 00.00, 18 Agustus 2026</div>
+  </div>
+</div>
+
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-heart">&#10084;</div>
+    <div class="eyebrow" style="margin-top:4px;">&#10024; Special For Araa &#10084;</div>
+    <h1>Hai Araa Sayang... &#10024;</h1>
+    <p>Ariee punya kejutan manis Anniversary khusus buat kamu.</p>
+    <p class="prompt">Mau lanjut buka kejutannya?</p>
+    <div class="gate-actions">
+      <button class="btn-primary" onclick="openGate()">&#9825; Mau! &#10084;</button>
+      <button class="btn-ghost" id="tidakBtn">Tidak &#128541;</button>
+    </div>
+    <div class="gate-note">&#128266; Musik "About You" akan diputar otomatis</div>
+  </div>
+</div>
+
+<header class="topnav">
+  <div class="brand">
+    <div class="brand-icon">&#9829;</div>
+    <div class="brand-text">
+      <div class="name">Bffl Anniversary &#9829;</div>
+      <div class="sub">Special Celebration</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="active" data-page="home" onclick="showPage('home')">&#9825; Beranda</button>
+    <button data-page="photos" onclick="showPage('photos')">&#128247; Kenangan Foto</button>
+    <button data-page="letters" onclick="showPage('letters')">&#9993; Surat Cinta</button>
+    <button data-page="reasons" onclick="showPage('reasons')">&#128293; 18 Alasan</button>
+  </nav>
+  <div class="nav-right">
+    <button id="musicToggle" onclick="toggleMusic()">&#128266; Putar Musik</button>
+    <button class="sparkle-btn">&#10024;</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="page active" id="page-home">
+    <div class="center home-hero">
+      <div class="eyebrow">&#10024; Spesial Untuk Araa Tersayang &#8226; Happy Anniversary &#10024;</div>
+      <h1>Happy Anniversary,<br><span class="highlight">Araa!</span> &#9829;</h1>
+      <p class="lead">Penuh cinta, tawa, dan kenangan indah. Setiap detik bersamamu adalah anugerah terindah dalam hidup Ariee.</p>
+
+      <div class="countdown-box">
+        <div class="countdown-label">&#128197; MENGHITUNG DETIK MENUJU 18 AGUSTUS &#10024;</div>
+        <div class="countdown-grid">
+          <div class="countdown-cell"><div class="num" id="cd-days">00</div><div class="lbl">Hari</div></div>
+          <div class="countdown-cell"><div class="num" id="cd-hours">00</div><div class="lbl">Jam</div></div>
+          <div class="countdown-cell"><div class="num" id="cd-mins">00</div><div class="lbl">Menit</div></div>
+          <div class="countdown-cell"><div class="num" id="cd-secs">00</div><div class="lbl">Detik</div></div>
+        </div>
+      </div>
+
+      <div class="home-cta">
+        <button class="btn-primary" onclick="showPage('photos')">&#128247; Lihat Foto Kenangan Kita</button>
+        <button class="btn-ghost" onclick="showPage('letters')">&#9993; Baca Surat Cinta Araa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="page" id="page-photos">
+    <div class="center page-head">
+      <div class="eyebrow">&#10024; Galeri Momen Paling Berkesan</div>
+      <h1>Foto Kenangan Indah Bersama Araa &#128247;</h1>
+      <p>Setiap foto menyimpan sejuta kehangatan, tawa, dan cerita perjalanan cinta kita. Klik foto untuk memperbesar atau tambah kenangan barumu!</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="pill active" data-cat="Semua" onclick="filterPhotos(this)">Semua</button>
+      <button class="pill" data-cat="Maen Pertama" onclick="filterPhotos(this)">Maen Pertama</button>
+      <button class="pill" data-cat="Edu Fair Korea" onclick="filterPhotos(this)">Edu Fair Korea</button>
+      <button class="pill" data-cat="Meeting ahapes" onclick="filterPhotos(this)">Meeting ahapes</button>
+      <button class="pill" data-cat="Maen kedua kali" onclick="filterPhotos(this)">Maen kedua kali</button>
+      <button class="pill" data-cat="Diskusi BFFL" onclick="filterPhotos(this)">Diskusi BFFL</button>
+      <button class="pill" data-cat="Lombaa" onclick="filterPhotos(this)">Lombaa</button>
+      <div class="search-add">
+        <input id="searchInput" type="text" placeholder="Cari kenangan..." oninput="renderPhotos()">
+        <button class="btn-add" onclick="addPhoto()">+ Tambah Foto</button>
+      </div>
+    </div>
+
+    <div class="photo-grid" id="photoGrid"></div>
+  </section>
+
+  <!-- LETTERS -->
+  <section class="page" id="page-letters">
+    <div class="center page-head">
+      <div class="eyebrow">&#9993; Surat & Ungkapan Perasaan Tulus</div>
+      <h1>Surat Cinta Khusus Untuk Araa &#128231;</h1>
+      <p>Untaian kata-kata indah yang ditulis langsung dari relung hati yang paling dalam untuk merayakan perjalanan manis kita.</p>
+    </div>
+
+    <div class="letters-layout">
+      <div class="letters-side">
+        <div class="side-head">
+          <h3 style="margin:0;">Daftar Surat Cinta (1)</h3>
+          <button class="btn-small" onclick="addLetter()">+ Tulis Surat</button>
+        </div>
+        <div class="letter-item selected" onclick="selectLetter()">
+          <h4>Surat Peringatan Special Anniversary&hellip; <span>&#10084;</span></h4>
+          <p>Untuk Araa tersayang, Selamat Anniversary ya sayang! Mengingat kembali perjalanan kita, rasanya waktu&hellip;</p>
+          <div class="meta"><span id="letterDateLabel">18 Agustus  2026</span><span>Dari: Ariee</span></div>
+        </div>
+
+        <div class="secret-box">
+          <div class="eyebrow" style="margin-bottom:10px;">&#10024; Kotak Kejutan Rahasia Araa</div>
+          <p>Ada pesan rahasia yang terkunci khusus untuk Araa hari ini! Buka kuncinya untuk membaca janji manis kita.</p>
+          <button class="btn-unlock" onclick="unlockSecret()">&#128274; Buka Pesan Rahasia Araa</button>
+          <div class="secret-msg" id="secretMsg">"Apa pun yang terjadi, di setiap versi hidup Ariee, Ariee akan selalu memilih untuk jatuh cinta padamu, Araa. Janji ini bukan sekadar kata &mdash; ini adalah pilihan yang akan Ariee buat setiap hari. Selamat Anniversary, sayang. &#9829;"</div>
+        </div>
+      </div>
+
+      <div class="letter-detail">
+        <button class="close-envelope" onclick="showPage('home')">&#9993; Tutup Amplop Surat</button>
+        <div class="letter-detail-head">
+          <h2>Surat Peringatan Special Anniversary Untuk Araa &#10084;</h2>
+          <div class="date-pill" id="letterDatePill">18
+            Agustus<br>2026</div>
+        </div>
+        <div class="letter-author">&#128100; Ditulis oleh: <b>Ariee</b></div>
+        <div class="letter-body">
+          <p>Untuk Araa tersayang,</p>
+          <p>Selamat Anniversary ya sayang! &#128150;</p>
+          <p>Mengingat kembali perjalanan kita, rasanya waktu berjalan begitu cepat namun dipenuhi dengan jutaan momen indah yang tak ternilai harganya. Setiap tawa, setiap cerita, bahkan setiap ujian yang kita lalui bersama hanya semakin memperkuat rasa cinta Ariee padamu.</p>
+          <p>Terima kasih sudah menjadi rumah paling nyaman, sudah bertahan dan tumbuh bersama Ariee. Semoga hari-hari ke depan masih penuh dengan cerita indah versi kita berdua.</p>
+          <p>Dengan cinta yang tak pernah pudar,<br>Ariee &#9829;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="page" id="page-reasons">
+    <div class="center page-head">
+      <div class="eyebrow">&#128293; Spesial Happy Anniversary</div>
+      <h1>18 Alasan Ariee Sangat Mencintaimu, Araa &#10084;</h1>
+      <p>18 kartu alasan manis yang mewakili ribuan alasan mengapa hatiku selalu berlabuh padamu. Klik setiap kartu untuk membaca maknanya!</p>
+    </div>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+  </section>
+
+</main>
+
+<div class="player-bar">
+  <span class="song">&#9834; The 1975 &ndash; About You</span>
+  <button onclick="toggleMusic()" id="playerBtn">&#9654; Putar Musik</button>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalBg(event)">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<audio id="bgMusic" src="https://precise-yellow-htqqifcr.edgeone.dev/" loop preload="auto"></audio>
+
+<script>
+/* ================= LOCK LOGIC ================= */
+/* Situs terkunci sampai tepat 18 Agustus 2026, jam 00.00 waktu perangkat pengunjung */
+const UNLOCK_TIME = new Date(2026, 7, 18, 0, 0, 0).getTime(); // bulan Agustus = index 7
+let isLocked = true;
+let lockInterval = null;
+
+function updateLockCountdown(){
+  const now = Date.now();
+  let diff = Math.max(0, UNLOCK_TIME - now);
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff/(1000*60*60))%24);
+  const m = Math.floor((diff/(1000*60))%60);
+  const s = Math.floor((diff/1000)%60);
+  document.getElementById('lock-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('lock-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('lock-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('lock-secs').textContent = String(s).padStart(2,'0');
+}
+
+function unlockSite(){
+  isLocked = false;
+  document.getElementById('lockScreen').classList.remove('show');
+  document.getElementById('gate').style.display = 'flex';
+  if(lockInterval){ clearInterval(lockInterval); lockInterval = null; }
+}
+
+function initLock(){
+  if(Date.now() >= UNLOCK_TIME){
+    isLocked = false;
+    document.getElementById('lockScreen').classList.remove('show');
+    document.getElementById('gate').style.display = 'flex';
+    return;
+  }
+  isLocked = true;
+  document.getElementById('lockScreen').classList.add('show');
+  document.getElementById('gate').style.display = 'none';
+  updateLockCountdown();
+  lockInterval = setInterval(()=>{
+    if(Date.now() >= UNLOCK_TIME){
+      unlockSite();
+    } else {
+      updateLockCountdown();
+    }
+  }, 1000);
+}
+initLock();
+/* ================================================ */
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('nav.tabs button[data-page="'+id+'"]').classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openGate(){
+  document.getElementById('gate').style.display='none';
+  const audio=document.getElementById('bgMusic');
+  audio.volume=0.55;
+  audio.play().then(()=>{
+    document.getElementById('musicToggle').dataset.playing='1';
+    document.getElementById('musicToggle').innerHTML='&#128264; Jeda Musik';
+    document.getElementById('playerBtn').innerHTML='&#10074;&#10074; Jeda';
+  }).catch(()=>{});
+}
+let tidakClicks=0;
+document.getElementById('tidakBtn').addEventListener('click', function(){
+  tidakClicks++;
+  const messages=['Yakin nih?','Araa jangan gitu dong...','Ariee jadi sedih nih','Ehh coba klik Mau! dong'];
+  this.textContent=messages[Math.min(tidakClicks-1, messages.length-1)];
+  this.style.transform='translateX('+(Math.random()>0.5?1:-1)*(20+Math.random()*40)+'px)';
+});
+
+function toggleMusic(){
+  const btn=document.getElementById('musicToggle');
+  const pbtn=document.getElementById('playerBtn');
+  const audio=document.getElementById('bgMusic');
+  const playing = btn.dataset.playing==='1';
+  if(playing){
+    audio.pause();
+    btn.dataset.playing='0';
+    btn.innerHTML='&#128266; Putar Musik';
+    pbtn.innerHTML='&#9654; Putar Musik';
+  } else {
+    audio.volume=0.55;
+    audio.play().catch(()=>{});
+    btn.dataset.playing='1';
+    btn.innerHTML='&#128264; Jeda Musik';
+    pbtn.innerHTML='&#10074;&#10074; Jeda';
+  }
+}
+
+function nextTarget(month, day){
+  const now=new Date();
+  let year=now.getFullYear();
+  let target=new Date(year, month-1, day, 0,0,0);
+  if(target.getTime() < now.getTime()){ target=new Date(year+1, month-1, day,0,0,0); }
+  return target;
+}
+function updateCountdown(){
+  const target=nextTarget(8,18);
+  const now=new Date();
+  let diff=Math.max(0, target-now);
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+  const m=Math.floor((diff/(1000*60))%60);
+  const s=Math.floor((diff/1000)%60);
+  document.getElementById('cd-days').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const photos=[
+  {cat:'Maen Pertama', fav:true, title:'Pertemuan Pertama Kita', date:'11 Oktober 2024', place:'The Park Mall', quote:'Ingat gak? Kita masih malu-malu banget pas ketemu. Cuma bisa saling pegangan tangan sambil senyum-senyum malu kucing.', img:'https://i.imgur.com/YgCmMLp.jpeg'},
+  {cat:'Edu Fair Korea', fav:true, title:'Edu fair bareng tentang univ koreaa', date:'14 Februari 2022', place:'Hotel di mangga besar', quote:'Dari awalnya iseng daftar, eh malah sekalian jalan deh kitaa..wkwk.', img:'https://i.imgur.com/vAJFkJj.jpeg'},
+  {cat:'Meeting ahapes', fav:false, title:'Rapat ahapes ceritane', date:'05 Mei 2026', place:'Bakal Kopi', quote:'wehh.. ini mah kita ktemuan berkedok rapatt..wkwk, banyakin rapat deh ahapes.', img:'https://i.imgur.com/9I4GG8W.jpeg'},
+  {cat:'Maen kedua kali', fav:true, title:'Ke bxchange breng', date:'21 Desember 2024', place:'Rumah Kita', quote:'Maen kedua kalinya kita ke bxchange, mayan canggug, tapi itulah titik cintanya.', img:'https://i.imgur.com/jUGd1TE.jpeg'},
+  {cat:'Diskusi BFFL', fav:false, title:'Diskusi bareng tentang kelanjutan', date:'18 Desember 2025', place:'Aeon Tb', quote:'Kita pernah di posisi paling bawah, tapi kita bisa hadapin semuanya dengan baik.', img:'https://i.imgur.com/Vj0Rw2k.jpeg'},
+  {cat:'Lombaa', fav:true, title:'Lomba barengg', date:'16  April  2026', place:'Gabakal kepikiran ini mah sebelumnya kalo ternyata bisaa kita dapet lomba barengg..wkwk, untungnya kita juara 3 dan bisa silaturahmi ke rumah araa.', img:'https://i.imgur.com/aewmkDb.jpeg'},
+  {cat:'Margo ', fav:true, title:'Margo ', date:'19  Februari  2025', place:'Inget banget sbelum puasaa, terus sidang isbat puasanya malem itu, bsoknya langsung puasa dehh.', img:'https://i.imgur.com/qBTYmc3.jpeg'},
+  {cat:'Makan" X2', fav:true, title:'Makan" X2', date:'22 May 2025', place:'Yang ini sihh ktemuan berkedok bukberr..wkwk, masi ada bu alvia nyaa.', img:'https://i.imgur.com/nR1TSXo.jpeg'}
+];
+let activeCat='Semua';
+function filterPhotos(btn){
+  document.querySelectorAll('.filter-row .pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  activeCat=btn.dataset.cat;
+  renderPhotos();
+}
+function renderPhotos(){
+  const grid=document.getElementById('photoGrid');
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  grid.innerHTML='';
+  photos.filter(p=>{
+    const catOk = activeCat==='Semua' || (activeCat==='Favorit'? p.fav : p.cat===activeCat);
+    const qOk = !q || p.title.toLowerCase().includes(q) || p.place.toLowerCase().includes(q);
+    return catOk && qOk;
+  }).forEach((p,i)=>{
+    const card=document.createElement('div');
+    card.className='photo-card';
+    card.innerHTML=`
+      <div class="photo-media" onclick='openPhotoModal(${i})'>
+        <img src="${p.img}" alt="${p.title}">
+        <span class="tag-chip">${p.cat}</span>
+        <button class="fav-heart ${p.fav?'on':''}" onclick="event.stopPropagation(); this.classList.toggle('on')">&#9829;</button>
+      </div>
+      <div class="photo-info">
+        <h3>${p.title}</h3>
+        <div class="photo-meta"><span>&#128197; ${p.date}</span><span>&#128205; ${p.place}</span></div>
+        <div class="photo-quote">"${p.quote}"</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+function openPhotoModal(i){
+  const p=photos[i];
+  document.getElementById('modalBox').innerHTML=`
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <img src="${p.img}" alt="${p.title}">
+    <h2>${p.title}</h2>
+    <p>&#128197; ${p.date} &nbsp;&#8226;&nbsp; &#128205; ${p.place}</p>
+    <p>"${p.quote}"</p>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function addPhoto(){
+  alert('Tambahkan foto barumu di sini! (hubungkan ke penyimpanan sendiri untuk mengunggah)');
+}
+renderPhotos();
+
+function selectLetter(){
+  document.querySelectorAll('.letter-item').forEach(l=>l.classList.remove('selected'));
+  document.querySelector('.letter-item').classList.add('selected');
+}
+function addLetter(){
+  alert('Tulis surat cinta barumu di sini!');
+}
+function unlockSecret(){
+  document.getElementById('secretMsg').classList.add('show');
+}
+
+const reasons=[
+  ['Senyuman Araa yang Menggelegar','Senyummu selalu punya daya sihir untuk meredakan seluruh lelah dan kesedihan Ariee dalam sekejap.'],
+  ['Kebaikan Hati yang Tulus','Araa adalah sosok yang sangat peduli, lembut, dan selalu memberi kehangatan untuk semua orang di sekitarmu.'],
+  ['Tawa Renyah yang Menular','Mendengar ketawa Araa saat bercanda adalah suara paling favorit dalam hidup Ariee.'],
+  ['Pendengar Terbaik','Setiap kali Ariee ingin bercerita, Araa selalu mendengarkan dengan penuh perhatian dan pengertian.'],
+  ['Selalu Ada Dalam Suka & Duka','Selama ini, Araa tak pernah beranjak dari sisi Ariee baik saat bahagia maupun dalam hari-hari yang berat.'],
+  ['Tatapan Mata yang Menenangkan','Di dalam matamu, Ariee selalu menemukan rumah dan rasa aman yang tak ada tandingannya.'],
+  ['Semangat yang Menular','Melihat Araa mengejar mimpi selalu membuat Ariee ikut termotivasi untuk jadi lebih baik.'],
+  ['Cara Kamu Memelukku','Pelukanmu selalu terasa seperti tempat teraman di dunia ini.'],
+  ['Kesabaranmu yang Luar Biasa','Araa selalu sabar menghadapi Ariee, bahkan di saat-saat paling sulit sekalipun.'],
+  ['Perhatian ke Hal Kecil','Kamu selalu ingat hal-hal kecil yang penting buat Ariee, bahkan yang Ariee sendiri lupa.'],
+  ['Cara Kamu Percaya Padaku','Kepercayaanmu membuat Ariee ingin terus jadi orang yang lebih baik untukmu.'],
+  ['Kejujuran yang Kamu Bawa','Araa selalu jujur, bahkan saat itu berat untuk diucapkan. Itu yang membuat Ariee makin sayang.'],
+  ['Semua Kenangan Konyol Kita','Setiap momen receh bersamamu selalu jadi kenangan paling berharga.'],
+  ['Dukunganmu Tanpa Syarat','Kamu selalu mendukung setiap langkah Ariee, apapun keputusannya.'],
+  ['Cara Kamu Merawat Diri Sendiri','Melihat Araa mencintai diri sendiri membuat Ariee makin kagum dan bangga.'],
+  ['Ketulusan di Setiap Kata','Setiap kata yang kamu ucapkan selalu terasa tulus dan hangat.'],
+  ['Kekuatan yang Kamu Punya','Araa jauh lebih kuat dari yang kamu kira, dan itu menginspirasi Ariee setiap hari.'],
+  ['Karena Kamu adalah Araa','Pada akhirnya, alasan terbesar Ariee mencintaimu adalah karena kamu adalah kamu sendiri.']
+];
+const grid=document.getElementById('reasonsGrid');
+reasons.forEach((r,i)=>{
+  const card=document.createElement('div');
+  card.className='reason-card';
+  card.onclick=()=>openReasonModal(i);
+  card.innerHTML=`
+    <div class="reason-top">
+      <div class="reason-num">#${i+1}</div>
+      <span style="color:var(--pink-400); font-size:16px;">&#9825;</span>
+    </div>
+    <h3>${r[0]}</h3>
+    <p>${r[1]}</p>
+    <div class="reason-foot"><span>&#10024; Klik untuk detail</span><span>&#9998;</span></div>`;
+  grid.appendChild(card);
+});
+function openReasonModal(i){
+  const r=reasons[i];
+  document.getElementById('modalBox').innerHTML=`
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div class="eyebrow">Alasan #${i+1}</div>
+    <h2>${r[0]}</h2>
+    <p>${r[1]}</p>`;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+function closeModalBg(e){ if(e.target.id==='modalOverlay') closeModal(); }
+
+const fh=document.getElementById('floating-hearts');
+for(let i=0;i<18;i++){
+  const s=document.createElement('span');
+  s.className='fh';
+  s.innerHTML= Math.random()>0.5 ? '&#10084;' : '&#128150;';
+  s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(12+Math.random()*18)+'px';
+  s.style.animationDuration=(10+Math.random()*14)+'s';
+  s.style.animationDelay=(Math.random()*14)+'s';
+  fh.appendChild(s);
+}
+
+function markPlaying(){
+  document.getElementById('musicToggle').dataset.playing='1';
+  document.getElementById('musicToggle').innerHTML='&#128264; Jeda Musik';
+  document.getElementById('playerBtn').innerHTML='&#10074;&#10074; Jeda';
+}
+const bgMusic=document.getElementById('bgMusic');
+bgMusic.volume=0.55;
+if(!isLocked){
+  bgMusic.play().then(markPlaying).catch(()=>{
+    const startOnce=()=>{
+      if(bgMusic.paused){
+        bgMusic.play().then(markPlaying).catch(()=>{});
+      }
+      document.removeEventListener('click', startOnce);
+      document.removeEventListener('touchstart', startOnce);
+      document.removeEventListener('keydown', startOnce);
+    };
+    document.addEventListener('click', startOnce);
+    document.addEventListener('touchstart', startOnce);
+    document.addEventListener('keydown', startOnce);
+  });
+}
+</script>
+</body>
+</html>
